@@ -27,16 +27,16 @@ These use [Supabase](https://supabase.com) (free tier). Without it, the site wor
 
 1. Create a Supabase project.
 2. Open **SQL Editor → New query**, paste [`supabase/schema.sql`](supabase/schema.sql), and click **Run**.
-3. In **Authentication → URL Configuration**, set **Site URL** to your live site (e.g. `https://cinescout-jcs8.onrender.com`) and add `http://localhost:5500` under **Redirect URLs**.
+3. In **Authentication → URL Configuration**, set **Site URL** to your live site (the same address as `SITE_URL`) and add `http://localhost:5500` under **Redirect URLs**.
 4. Copy the **Project URL** and the **anon / publishable key** from **Project Settings → API** into `SUPABASE_URL` and `SUPABASE_ANON_KEY`. Both are safe to expose; the database rules in `schema.sql` protect the data.
 
 Members can save movies to My List, rate 1–5 stars and comment. Guests can comment with just a name. Guest comments are labeled and limited to 30 per 10 minutes site-wide to slow down spam.
 
-## Render
+## Cloudflare Pages
 
 - **Build Command:** `bash build.sh`
-- **Publish Directory:** `./`
-- **Environment:** `TMDB_KEY`, plus `SUPABASE_URL` and `SUPABASE_ANON_KEY` for accounts. `REGION` is optional.
+- **Build output directory:** `/`
+- **Environment:** `TMDB_KEY`, plus `SUPABASE_URL` and `SUPABASE_ANON_KEY` for accounts. `SITE_URL` is the live address (e.g. `https://example.pages.dev`), used for canonical, social and sitemap links. `REGION` is optional.
 
 `build.sh` writes `config.js` from these variables and versions the asset URLs so every deploy shows up immediately.
 
